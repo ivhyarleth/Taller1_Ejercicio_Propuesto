@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "API Gatitos (Node + SQLite)",
+    "_postman_id": "00000000-0000-4000-8000-000000000001",
+    "description": "Colección para probar la API de Gatitos.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Listar gatitos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/gatos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "gatos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crear gatito",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Michi\", \"edad\": 2, \"color\": \"blanco\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/gatos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "gatos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Obtener gatito (id=1)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/gatos/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "gatos",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Actualizar gatito (id=1)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\": \"Michi actualizado\", \"edad\": 3, \"color\": \"negro\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/gatos/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "gatos",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Eliminar gatito (id=1)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/gatos/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "gatos",
+            "1"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
